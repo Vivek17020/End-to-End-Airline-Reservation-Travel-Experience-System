@@ -2,15 +2,16 @@ package com.edutech.repository;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.edutech.entity.FlightSchedule;
 import com.edutech.entity.User;
 
-public interface FlightScheduleRepository  {
+public interface FlightScheduleRepository extends JpaRepository<FlightSchedule, Long> {
 
-	 //Add the required code here!
-	
+    List<FlightSchedule> findByPilot(User pilot);
+
+    boolean existsByPilotAndScheduledDate(User pilot, LocalDate scheduledDate);
 }
+

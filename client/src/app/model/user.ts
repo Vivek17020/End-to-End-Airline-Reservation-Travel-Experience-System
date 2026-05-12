@@ -1,8 +1,13 @@
 export enum Role {
-  
-  //write required code here!
+  ADMIN = 'ADMIN',
+  PASSENGER = 'PASSENGER',
+  PILOT = 'PILOT'
 }
 
 export interface User {
-  //write required code here!
+  id?: number;
+  username?: string;
+  email?: string;
+  contactNumber?: number;
+  role?: Role | string;
 }

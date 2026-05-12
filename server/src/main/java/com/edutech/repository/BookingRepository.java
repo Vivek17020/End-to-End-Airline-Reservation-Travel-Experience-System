@@ -5,9 +5,10 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.edutech.entity.Bookings;
+import com.edutech.entity.User;
 
-public interface BookingRepository  {
+public interface BookingRepository extends JpaRepository<Bookings, Long> {
 
-	 //Add the required code here!
-
+    List<Bookings> findByUser(User user);
 }
+
